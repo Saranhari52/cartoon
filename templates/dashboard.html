@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    .dashboard-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #222;
+        text-align: center;
+    }
+
+    .welcome-box {
+        background: linear-gradient(135deg, #ffe3ef, #ffe9d6);
+        padding: 25px;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        margin-bottom: 30px;
+        animation: fadeIn 0.6s ease;
+        text-align: center;
+    }
+
+    .action-cards {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        background: #ffffff;
+        padding: 25px;
+        width: 270px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        transition: 0.3s;
+        border: 1px solid #f1f1f1;
+    }
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    .card-icon {
+        width: 70px;
+        margin-bottom: 15px;
+    }
+
+    .card a {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 22px;
+        border-radius: 40px;
+        background: linear-gradient(90deg, #ff7ab6, #ff9d6c);
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        transition: 0.3s;
+    }
+
+    .card a:hover {
+        filter: brightness(1.1);
+        transform: scale(1.05);
+    }
+
+    .tips-box {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 16px;
+        max-width: 650px;
+        margin: 50px auto 0;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        border-left: 6px solid #ff7ab6;
+        animation: fadeIn 0.8s ease;
+    }
+
+    .tips-box ul {
+        margin-top: 15px;
+        line-height: 1.8;
+        color: #444;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform:translateY(15px);}
+        to   {opacity:1; transform:translateY(0);}
+    }
+</style>
+
+<div class="welcome-box">
+    <h2 class="dashboard-title">Welcome, {{ session.get('username') }} 👋</h2>
+    <p style="opacity:.8;">Your creative world is ready — choose an option below to begin!</p>
+</div>
+
+<div class="action-cards">
+
+    <!-- Upload Image -->
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1829/1829585.png" class="card-icon">
+        <h3>Upload Image</h3>
+        <p style="opacity:.7;">Turn your own photos into stunning AI cartoons.</p>
+        <a href="{{ url_for('upload') }}">Start</a>
+    </div>
+
+    <!-- Celebrity Mode -->
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048949.png" class="card-icon">
+        <h3>Celebrity Cartoon</h3>
+        <p style="opacity:.7;">Try creating cartoon versions of celebrities!</p>
+        <a href="{{ url_for('celebrity') }}">Try Now</a>
+    </div>
+
+    <!-- Gallery -->
+    <div class="card">
+        <img src="https://cdn-icons-png.flaticon.com/512/1829/1829586.png" class="card-icon">
+        <h3>My Gallery</h3>
+        <p style="opacity:.7;">View, download, and share your creations.</p>
+        <a href="{{ url_for('gallery') }}">Open</a>
+    </div>
+
+</div>
+
+<div class="tips-box">
+    <h3>💡 Tips for Best Cartoon Results</h3>
+    <ul>
+        <li>Use clear and high-resolution photos</li>
+        <li>Make sure your face is well-lit</li>
+        <li>Avoid blurry or dark images</li>
+        <li>Front-facing photos work best</li>
+        <li>Try celebrity mode for fun inspiration!</li>
+    </ul>
+</div>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* Fade Animation */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+/* Main Box */
+.celebrity-box {
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* Input Styling */
+.celebrity-input {
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    width: 100%;
+    font-size: 15px;
+    background: #fafafa;
+    transition: 0.2s;
+}
+.celebrity-input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 6px rgba(255, 107, 157, 0.3);
+    outline: none;
+}
+
+/* Button */
+.celeb-btn {
+    background: #ff4d6d;
+    padding: 14px 24px;
+    border: none;
+    margin-top: 15px;
+    color: white;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.celeb-btn:hover {
+    background: #ff2e54;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(255, 78, 106, 0.3);
+}
+
+/* Suggestions */
+.suggestion-list {
+    margin-top: 20px;
+}
+.suggestion-chip {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #ffe3ea;
+    color: #ff4d6d;
+    font-weight: 500;
+    border-radius: 20px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+}
+.suggestion-chip:hover {
+    background: #ff4d6d;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Tips Box */
+.tips-box {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #fff6f8;
+    border-left: 5px solid #ff4d6d;
+    text-align: left;
+}
+
+</style>
+
+
+<div class="celebrity-box fade-in">
+
+    <h2 style="margin-bottom:10px;">🌟 Celebrity Cartoonizer</h2>
+    <p style="color:#666;">Enter any celebrity name and watch magic happen! ✨</p>
+
+    <form method="POST">
+        <input type="text" name="name" class="celebrity-input" placeholder="Type celebrity name... (e.g., Tom Cruise, Emma Watson)" required>
+        <button type="submit" class="celeb-btn"><i class="fas fa-star"></i> Cartoonize</button>
+    </form>
+
+    <!-- Suggestions -->
+    <div class="suggestion-list">
+        <span class="suggestion-chip" onclick="fillName('Tom Cruise')">Tom Cruise</span>
+        <span class="suggestion-chip" onclick="fillName('Scarlett Johansson')">Scarlett Johansson</span>
+        <span class="suggestion-chip" onclick="fillName('Shah Rukh Khan')">Shah Rukh Khan</span>
+        <span class="suggestion-chip" onclick="fillName('Keanu Reeves')">Keanu Reeves</span>
+        <span class="suggestion-chip" onclick="fillName('Taylor Swift')">Taylor Swift</span>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips-box">
+        <h4 style="margin:0 0 10px;">📌 Tips for Best Celebrity Results</h4>
+        <ul style="padding-left:20px; margin:0;">
+            <li>Use full celebrity name</li>
+            <li>Spelling should be correct</li>
+            <li>Use popular / well-known celebrities</li>
+            <li>You can try singers, actors, athletes, influencers</li>
+        </ul>
+    </div>
+
+    <p style="margin-top:15px; color:#666;">
+        Want to cartoonize your own photo? 
+        <a href="{{ url_for('upload') }}" style="color:#ff4d6d; font-weight:600;">Upload here →</a>
+    </p>
+
+</div>
+
+<!-- Script to auto-fill suggestions -->
+<script>
+function fillName(name) {
+    document.querySelector("input[name='name']").value = name;
+}
+</script>
+
+{% endblock %}

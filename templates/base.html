@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title if title else "Cartoonizer Pro" }}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='images/logo.avif') }}">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fc;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #ffffff;
+            padding: 16px 40px;
+            border-bottom: 1px solid #e7e7e7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff5f8f, #ff9d6c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: #444;
+            text-decoration: none;
+            margin-left: 22px;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+
+        nav a:hover {
+            color: #ff5f8f;
+            transform: translateY(-2px);
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* HERO */
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        .hero-img {
+            flex: 1;
+        }
+
+        .hero-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .cta-buttons {
+            margin-top: 25px;
+        }
+
+        .cta-buttons a {
+            padding: 12px 26px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            margin-right: 10px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ff7ab6, #ff9d6c);
+            color: #fff !important;
+        }
+        .btn-primary:hover {
+            transform: scale(1.07);
+            filter: brightness(1.08);
+        }
+
+        .btn-outline {
+            border: 2px solid #ff7ab6;
+            color: #ff7ab6 !important;
+        }
+
+        .btn-outline:hover {
+            background: #ff7ab6;
+            color: white !important;
+            transform: scale(1.07);
+        }
+
+        /* FEATURES */
+        .features {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .feature-box {
+            flex: 1;
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #eee;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .feature-box img {
+            width: 70px;
+        }
+
+        .feature-box h3 {
+            margin: 15px 0 5px;
+            color: #ff7ab6;
+        }
+
+        .feature-box p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* BEFORE / AFTER */
+        .comparison-section {
+            margin-top: 60px;
+        }
+
+        .comparison-title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .compare-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .compare-item {
+            width: 45%;
+            text-align: center;
+        }
+
+        .compare-item img {
+            width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .compare-item h4 {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        /* ABOUT BOX */
+        .about-box {
+            margin-top: 50px;
+            background: #fff;
+            border-left: 6px solid #ff7ab6;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .about-box h3 {
+            margin-top: 0;
+            color: #ff7ab6;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 60px;
+            padding: 35px;
+            text-align: center;
+            background: #ffffff;
+            border-top: 1px solid #e4e4e4;
+        }
+
+        footer .social-icons img {
+            width: 30px;
+            margin: 0 10px;
+            transition: .3s;
+        }
+
+        footer .social-icons img:hover {
+            transform: scale(1.15);
+            filter: drop-shadow(0 0 8px #ff7ab6);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">🎨 Cartoonizer Pro</div>
+
+    <div class="menu">
+        {% if session.get('user_id') %}
+            <a href="/dashboard">Home</a>
+            <a href="/upload">Upload</a>
+            <a href="/celebrity">Celebrity</a>
+            <a href="/gallery">Gallery</a>
+            <a href="/logout">Logout</a>
+        {% else %}
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<!-- MAIN -->
+<div class="container">
+    {% block content %}
+    
+    {% if not session.get('user_id') %}
+
+    <!-- HERO SECTION -->
+    <div class="hero-flex">
+        <div class="hero-text">
+            <h1 class="hero-title">Turn Your Photos Into Beautiful Cartoons 🎨✨</h1>
+            <p class="hero-sub">Upload your photo and our AI creates a stunning cartoon version instantly!</p>
+
+            <div class="cta-buttons">
+                <a href="/login" class="btn-primary">Start Now</a>
+                <a href="/register" class="btn-outline">Create Account</a>
+            </div>
+        </div>
+
+        <div class="hero-img">
+            <img src="{{ url_for('static', filename='images/bmw.jpg') }}">
+        </div>
+    </div>
+
+    <!-- FEATURE BOXES -->
+    <div class="features">
+        <div class="feature-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/1829/1829589.png">
+            <h3>HD Quality</h3>
+            <p>Sharp, ultra-clear cartoon rendering using AI.</p>
+        </div>
+        <div class="feature-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/3209/3209885.png">
+            <h3>Celebrity Mode</h3>
+            <p>Create cartoon versions of your favorite stars.</p>
+        </div>
+        <div class="feature-box">
+            <img src="https://cdn-icons-png.flaticon.com/512/1829/1829412.png">
+            <h3>Your Gallery</h3>
+            <p>All your cartoonized images stored safely.</p>
+        </div>
+    </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="comparison-section">
+        <h2 class="comparison-title">📸 Before & After</h2>
+
+        <div class="compare-boxes">
+            <div class="compare-item">
+                <img src="{{url_for('static', filename='images/apple.jpeg')}}">
+                <h4>Original Photo</h4>
+            </div>
+            <div class="compare-item">
+                <img src="{{url_for('static', filename='images/apples.jpeg')}}">
+                <h4>Cartoon Version</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="about-box">
+        <h3>💎 Why Cartoonizer Pro?</h3>
+        <p>
+            ✔ Ultra-HD cartoon rendering <br>
+            ✔ AI celebrity mode <br>
+            ✔ Save artworks in your gallery <br>
+            ✔ Super fast processing <br>
+            ✔ Clean premium UI <br>
+            ✔ 100% safe & private <br>
+        </p>
+    </div>
+
+    {% endif %}
+
+    {% endblock %}
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <h3>Cartoonizer Pro</h3>
+    <p style="opacity:.8;">Made with ❤️ — Bring your creativity to life!</p>
+
+    <div class="social-icons">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png">
+    </div>
+
+    <p style="margin-top:10px; opacity:.65; font-size:14px;">© 2025 Cartoonizer Pro. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

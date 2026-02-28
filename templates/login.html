@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width:400px; margin: 0 auto; background:white; padding:30px; border-radius:12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2>Login</h2>
+    <p>Enter your credentials to start cartoonizing!</p>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </form>
+    <p style="margin-top:10px; text-align:center;">Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+</div>
+
+<style>
+input {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    width: 100%;
+}
+</style>
+
+{% endblock %}
